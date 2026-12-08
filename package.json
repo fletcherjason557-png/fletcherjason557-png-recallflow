@@ -8,6 +8,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "build": "node -e \"console.log('RecallFlow ready (zero-build frontend)')\"",
     "start": "node --no-warnings server.js",
     "dev": "node --no-warnings --watch server.js",
     "seed": "node --no-warnings src/db/seed.js",

@@ -52,7 +52,13 @@ function clearSessionCookie(res) {
 }
 
 function attachTeacher(req, _res, next) {
-  const token = req.cookies?.[COOKIE_NAME];
+  let token = req.cookies?.[COOKIE_NAME];
+  if (!token) {
+    const authHeader = req.headers.authorization || '';
+    if (authHeader.startsWith('Bearer ')) {
+      token = authHeader.slice(7).trim();
+    }
+  }
   if (!token) {
     req.teacher = null;
     return next();

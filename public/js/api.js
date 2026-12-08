@@ -1,9 +1,31 @@
+const TOKEN_KEY = 'rf_session_token';
+
+function getStoredToken() {
+  try {
+    return sessionStorage.getItem(TOKEN_KEY) || '';
+  } catch (_) {
+    return '';
+  }
+}
+
+function setStoredToken(token) {
+  try {
+    if (token) sessionStorage.setItem(TOKEN_KEY, token);
+    else sessionStorage.removeItem(TOKEN_KEY);
+  } catch (_) {}
+}
+
 async function request(url, options = {}) {
   const opts = {
     credentials: 'same-origin',
     headers: {},
     ...options,
   };
+
+  const token = getStoredToken();
+  if (token) {
+    opts.headers.Authorization = `Bearer ${token}`;
+  }
 
   if (opts.body && !(opts.body instanceof FormData)) {
     opts.headers['Content-Type'] = 'application/json';
@@ -20,6 +42,13 @@ async function request(url, options = {}) {
     err.data = data;
     throw err;
   }
+
+  if (url === '/api/auth/logout') {
+    setStoredToken('');
+  } else if (data && typeof data === 'object' && typeof data.token === 'string') {
+    setStoredToken(data.token);
+  }
+
   return data;
 }
 

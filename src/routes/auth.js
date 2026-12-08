@@ -45,6 +45,7 @@ router.post('/register', (req, res) => {
 
   res.status(201).json({
     teacher: { id: teacherId, name: cleanName, email: cleanEmail, school: cleanSchool },
+    token: session.token,
   });
 });
 
@@ -75,6 +76,7 @@ router.post('/login', (req, res) => {
       email: teacher.email,
       school: teacher.school,
     },
+    token: session.token,
   });
 });
 
@@ -91,7 +93,7 @@ router.post('/demo', (_req, res) => {
   const session = createSession(demo.id);
   setSessionCookie(res, session.token);
 
-  res.json({ teacher: demo });
+  res.json({ teacher: demo, token: session.token });
 });
 
 router.post('/logout', (req, res) => {

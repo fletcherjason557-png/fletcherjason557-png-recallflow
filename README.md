@@ -59,6 +59,15 @@ Download ready-made templates directly inside **Question Banks → Upload CSV / 
 
 ## Deployment
 
+### Publish with Google AI Studio (Cloud Run)
+
+1. Open [Google AI Studio Build mode](https://aistudio.google.com/apps).
+2. Click the **`+` (Add files)** icon in the prompt box and choose **Import from GitHub**.
+3. Select `fletcherjason557-png/fletcherjason557-png-recallflow` to import and link two-way GitHub sync.
+4. Click **Publish** (top-right) and choose your Google Cloud project (or the free **Google Cloud Starter Tier** for up to 2 full-stack apps) to publish to a live `*.ai.studio` URL on Cloud Run.
+
+> **Note on SQLite persistence on Cloud Run**: Cloud Run containers are stateless by default, so a local SQLite file resets when the instance scales to zero or redeploys. For persistent classroom data on Google Cloud, mount a Cloud Storage volume / Cloud SQL database, or deploy on Render/Railway with the persistent disk configs below.
+
 ### Deploy to Render
 
 This repository includes a ready-to-use [`render.yaml`](render.yaml) Blueprint with Node 22, `/api/health` health checks, auto-generated `SESSION_SECRET`, and a persistent disk mounted at `/var/data` for SQLite (`DATABASE_PATH=/var/data/recallflow.db`).
