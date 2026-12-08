@@ -1,0 +1,23 @@
+{
+  "name": "recallflow",
+  "version": "1.0.0",
+  "description": "RecallFlow — Carousel-style retrieval practice platform for teachers and students",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js",
+    "seed": "node --no-warnings src/db/seed.js",
+    "test": "node --no-warnings --test tests/*.test.js"
+  },
+  "dependencies": {
+    "compression": "^1.7.5",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "xlsx": "^0.18.5"
+  }
+}
